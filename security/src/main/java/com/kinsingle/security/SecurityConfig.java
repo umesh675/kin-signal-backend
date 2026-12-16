@@ -1,6 +1,7 @@
 package com.kinsingle.security;
 
 import com.kinsingle.model.JwtSupport;
+import io.jsonwebtoken.io.Decoders;
 import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -73,11 +74,7 @@ public class SecurityConfig {
                 .build();
     }
     public static SecretKey toSecretKey(String secret) {
-        byte[] bytes = secret.getBytes(StandardCharsets.UTF_8);
-        if (bytes.length < 32) {
-            throw new IllegalArgumentException(
-                    "Each JWT secret must be at least 32 UTF-8 bytes for HS256");
-        }
-        return new SecretKeySpec(bytes, "HmacSHA256");
+        byte[] keyBytes = Decoders.BASE64.decode(secret);
+        return Keys.hmacShaKeyFor(keyBytes);
     }
 }
