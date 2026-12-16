@@ -9,10 +9,11 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigInteger;
+
 @Entity
 @Table(name = "USERDETAILS")
 @NoArgsConstructor
-@AllArgsConstructor
 @Setter
 @Getter
 public class UserDetails {
@@ -30,10 +31,10 @@ public class UserDetails {
     private String lastName;
 
     @Pattern(
-            regexp = "^[1-9][0-9]{8}$",
-            message = "Mobile number must be 9 digits and cannot start with 0"
+            regexp = "^[1-9][0-9]{9}$",
+            message = "Mobile number must be 10 digits and cannot start with 0"
     )
-    @Column(name = "mobNo", unique = true, length = 9)
+    @Column(name = "mobNo", unique = true, length = 10)
     private String mobNo;
 
     @Email(message = "Invalid email format")
@@ -46,6 +47,6 @@ public class UserDetails {
 
     @NotNull(message = "Alert time is required")
     @Column(name = "alertTime", nullable = false)
-    private Long alertTime;
+    private BigInteger alertTime;
 
 }

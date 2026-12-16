@@ -40,8 +40,9 @@ public class GlobalException {
         if (rootMessage != null) {
             if (rootMessage.contains("fk_relativedetails_userid")) {
                 userMessage = "Invalid userId: referenced user does not exist";
-            } else if (rootMessage.contains("chk_userdetails_mobno")) {
-                userMessage = "Mobile number must be 9 digits and cannot start with 0";
+            } else if (rootMessage.contains("chk_userdetails_mobno")
+                    || rootMessage.contains("chk_relativedetails_mobno")) {
+                userMessage = "Mobile number must be 10 digits and cannot start with 0";
             } else if (rootMessage.contains("chk_userdetails_email")) {
                 userMessage = "Invalid email format";
             } else if (rootMessage.toLowerCase().contains("unique") || rootMessage.toLowerCase().contains("duplicate")) {

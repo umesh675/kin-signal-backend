@@ -27,10 +27,10 @@ public class RelativeDetails {
     private String lastName;
 
     @Pattern(
-            regexp = "^[1-9][0-9]{8}$",
-            message = "Mobile number must be 9 digits and cannot start with 0"
+            regexp = "^[1-9][0-9]{9}$",
+            message = "Mobile number must be 10 digits and cannot start with 0"
     )
-    @Column(name = "mobNo", unique = true, length = 9)
+    @Column(name = "mobNo", unique = true, length = 10)
     private String mobNo;
 
     @Email(message = "Invalid email format")

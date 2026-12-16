@@ -22,8 +22,8 @@ public class RelativeDetailModel {
     private String lastName;
 
     @Pattern(
-            regexp = "^[1-9][0-9]{8}$",
-            message = "Mobile number must be 9 digits and cannot start with 0"
+            regexp = "^[1-9][0-9]{9}$",
+            message = "Mobile number must be 10 digits and cannot start with 0"
     )
     private String mobNo;
 

@@ -12,13 +12,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/v1/relative")
+@RequestMapping("/v1/relatives")
 public class RelativeDetailsController {
 
     @Autowired
     private RelativeDetailsService relativeDetailsService;
 
-    @PostMapping("/add/{userId}")
+    @PostMapping("{userId}")
     public ResponseEntity<String> addRelatives(@PathVariable("userId") int userId,
                                                @Valid @RequestBody RelativeDetailModel relativeDetailModel){
         relativeDetailsService.addRelative(userId,relativeDetailModel);
@@ -26,9 +26,8 @@ public class RelativeDetailsController {
         return ResponseEntity.status(HttpStatus.CREATED).body("Relative Added");
     }
 
-    @GetMapping("/relatives/{userId}")
+    @GetMapping("{userId}")
     public ResponseEntity<List<RelativeDetailModel>> relatives(@PathVariable("userId") int userId){
-        System.out.println("Hello hi ----");
         return ResponseEntity.status(HttpStatus.OK).body(relativeDetailsService.getRelatives(userId));
     }
 }

@@ -12,15 +12,14 @@ import java.time.Duration;
 @Service
 public class JwtAccessServiceImpl implements JwtAccessService {
 
-    @Value("${access.ttl}")
-    private int ttl;
-
-    private final Duration ACCESS_TTL = Duration.ofMinutes(ttl);
+    private final Duration ACCESS_TTL;
 
     private final JwtEncoder encoder;
 
-    public JwtAccessServiceImpl(@Qualifier("accessJwtEncoder") JwtEncoder encoder) {
+    public JwtAccessServiceImpl(@Qualifier("accessJwtEncoder") JwtEncoder encoder,
+                                @Value("${access.ttl}") int ttl) {
         this.encoder = encoder;
+        this.ACCESS_TTL = Duration.ofMinutes(ttl);
     }
 
     @Override

@@ -1,9 +1,8 @@
 package com.kinsingle.controller;
 
 import com.kinsingle.model.NotFoundException;
-import com.kinsingle.model.OtpRequest;
+import com.kinsingle.model.RequestEmail;
 import com.kinsingle.model.TokenResponse;
-import com.kinsingle.model.VerifyOtpRequest;
 import com.kinsingle.service.EmailService;
 import com.kinsingle.service.JwtAccessService;
 import com.kinsingle.service.JwtOtpService;
@@ -14,10 +13,7 @@ import org.springframework.core.task.TaskRejectedException;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Locale;
@@ -45,8 +41,8 @@ public class OtpLoginController {
     }
 
     @PostMapping("/request")
-    public ResponseEntity<TokenResponse> requestOtp(@Valid @RequestBody OtpRequest otpRequest){
-        String emailId = normalizeEmailId(otpRequest.emailId());
+    public ResponseEntity<TokenResponse> requestOtp(@Valid @RequestBody RequestEmail requestEmail){
+        String emailId = normalizeEmailId(requestEmail.emailId());
 
         if(!userService.existUserDetailByEmailId(emailId)){
             throw new NotFoundException("Their is no account with emailId\n Please SignUp");
@@ -64,13 +60,14 @@ public class OtpLoginController {
                 .body(new TokenResponse(generateToken, jwtOtpService.getOtpTtl().toSeconds()));
     }
 
-    @PostMapping("/verfiy")
-    public ResponseEntity<TokenResponse> verifyOtp(@Valid @RequestBody VerifyOtpRequest request){
+    @PostMapping("/verify")
+    public ResponseEntity<TokenResponse> verifyOtp(@Valid @RequestBody RequestEmail request,
+                                                   @RequestHeader("OTP-CODE") String otpCode,
+                                                   @RequestHeader("JWT-OTP-TOKEN") String jwtToken){
 
         String emailId = normalizeEmailId(request.emailId());
-        String otp = request.otp();
 
-        if(!jwtOtpService.verifyOtpToken(request.token(),emailId,otp)){
+        if(!jwtOtpService.verifyOtpToken(jwtToken,emailId, otpCode)){
             throw invalidOtp();
         }
 

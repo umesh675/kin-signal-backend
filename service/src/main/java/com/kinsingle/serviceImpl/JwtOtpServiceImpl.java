@@ -26,13 +26,10 @@ public class JwtOtpServiceImpl implements JwtOtpService {
     @Value("${otp.characters}")
     private String otpChars;
 
-    @Value("${otp.ttl}")
-    private int ttl;
-
     @Value("${otp.size}")
     private int otpSize;
 
-    private final Duration OTP_TTL = Duration.ofMinutes(ttl);
+    private final Duration OTP_TTL;
 
     private final SecureRandom random = new SecureRandom();
     private final JwtEncoder encoder;
@@ -42,10 +39,12 @@ public class JwtOtpServiceImpl implements JwtOtpService {
     public JwtOtpServiceImpl(
             @Qualifier("otpJwtEncoder") JwtEncoder encoder,
             @Qualifier("otpJwtDecoder") JwtDecoder decoder,
-            @Value("${jwt.otp.secret}") String otpSecret) {
+            @Value("${jwt.otp.secret}") String otpSecret,
+            @Value("${otp.ttl}") int ttl) {
         this.encoder = encoder;
         this.decoder = decoder;
         this.otpKey = SecurityConfig.toSecretKey(otpSecret);
+        this.OTP_TTL = Duration.ofMinutes(ttl);
     }
 
     @Override

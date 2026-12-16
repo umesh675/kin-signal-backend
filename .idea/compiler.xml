@@ -19,10 +19,19 @@
         <module name="web" />
         <module name="service" />
         <module name="domain" />
-        <module name="liquabase" />
         <module name="repositary" />
         <module name="config" />
         <module name="exceptions" />
+      </profile>
+      <profile name="Annotation profile for liquabase" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="liquabase" />
       </profile>
     </annotationProcessing>
   </component>

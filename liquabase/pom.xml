@@ -32,8 +32,8 @@
                 <configuration>
                     <changeLogDirectory>${project.basedir}/src/main/resources</changeLogDirectory>
                     <changeLogFile>db/changelog/changelog-master.yml</changeLogFile>
-                    <url>${DATASOURCE_URL}</url>
-                    <username>${DATASOURCE_USERNAME}</username>
+                    <url>jdbc:mysql://localhost:3306/kinsignledb</url>
+                    <username>root</username>
                 </configuration>
                 <dependencies>
                     <dependency>

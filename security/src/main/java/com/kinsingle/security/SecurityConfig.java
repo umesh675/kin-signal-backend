@@ -65,9 +65,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth-> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.POST,
-                                "v1/users/registration",
-                                "v1/auth/otp/request",
-                                "v1/auth/otp/verify").permitAll()
+                                "/v1/users/registration",
+                                "/v1/auth/otp/request",
+                                "/v1/auth/otp/verify").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth->
                         oauth.jwt(jwt -> jwt.decoder(accessJwtDecoder())))
