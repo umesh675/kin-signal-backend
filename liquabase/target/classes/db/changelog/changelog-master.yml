@@ -1,0 +1,8 @@
+# Add changeSets or explicit includes here in migration order.
+databaseChangeLog:
+  - include:
+      relativeToChangelogFile: true
+      file: changelog-001.sql
+  - include:
+      relativeToChangelogFile: true
+      file: changelog-relative-entity-002.sql
